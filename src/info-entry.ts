@@ -191,15 +191,10 @@ class VarEntry extends InfoEntry {
   }
 
   typeStr(): string {
-    let ts = this.decl;
-    if (this.arrCount) {
-      const last = ts[ts.length - 1];
-      if (last !== ']' && last !== ')') {
-        ts += ' ';
-      }
-      ts += '[0x' + toHex(this.arrCount) + ']';
+    if (!this.arrCount) {
+      return this.decl;
     }
-    return ts;
+    return new ArrayType(parseDecl(this.decl), this.arrCount).declStr('');
   }
 
   private parseType() {
